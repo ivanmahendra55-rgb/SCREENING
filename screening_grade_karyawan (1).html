@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Screening Grade — CV Faiz Putra Jaya</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{
+  --bg:#060A10;--bg2:#0C1219;--bg3:#121B25;--bdr:#1A2535;
+  --txt:#D4DDE8;--mut:#3D5068;--mut2:#6B8099;
+  --gold:#E8B84B;
+  --red:#E05252;--red-bg:rgba(224,82,82,.07);--red-brd:rgba(224,82,82,.2);
+  --ora:#D97706;--ora-bg:rgba(217,119,6,.07);--ora-brd:rgba(217,119,6,.2);
+  --grn:#22A66B;--grn-bg:rgba(34,166,107,.07);--grn-brd:rgba(34,166,107,.2);
+  --blu:#3B7FD4;--blu-bg:rgba(59,127,212,.07);--blu-brd:rgba(59,127,212,.2);
+  --gry-bg:rgba(100,120,140,.07);--gry-brd:rgba(100,120,140,.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font-family:'IBM Plex Sans',sans-serif;font-size:13px}
+
+.hdr{background:linear-gradient(160deg,#0C1928,#091520);border-bottom:1px solid var(--bdr);padding:28px 32px 24px;position:relative;overflow:hidden}
+.hdr::after{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(232,184,75,.06),transparent 65%);pointer-events:none}
+.co{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.co-tag{font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--bg);background:var(--gold);padding:3px 10px;border-radius:3px}
+.co-nm{font-size:12px;color:var(--mut2)}
+.h1{font-size:26px;font-weight:700;color:#fff;letter-spacing:-.3px;margin-bottom:4px}
+.h1 em{color:var(--gold);font-style:normal}
+.h2{font-size:12px;color:var(--mut2)}
+
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:var(--bg2);border-bottom:1px solid var(--bdr)}
+.st{padding:14px 18px;cursor:pointer;transition:background .15s;border-right:1px solid var(--bdr);position:relative}
+.st:last-child{border:none}
+.st:hover{background:var(--bg3)}
+.st.on::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px}
+.st[data-f=danger].on::after{background:var(--red)}
+.st[data-f=orange].on::after{background:var(--ora)}
+.st[data-f=warning].on::after{background:var(--mut2)}
+.st[data-f=info].on::after{background:var(--blu)}
+.st[data-f=ok].on::after{background:var(--grn)}
+.sn{font-family:'IBM Plex Mono',monospace;font-size:28px;font-weight:500;line-height:1;margin-bottom:3px}
+.st[data-f=danger]  .sn{color:var(--red)}
+.st[data-f=orange]  .sn{color:var(--ora)}
+.st[data-f=warning] .sn{color:var(--mut2)}
+.st[data-f=info]    .sn{color:var(--blu)}
+.st[data-f=ok]      .sn{color:var(--grn)}
+.sl{font-size:10px;font-weight:600;color:var(--mut2);text-transform:uppercase;letter-spacing:.5px}
+.sd{font-size:10px;color:var(--mut);margin-top:1px}
+
+.bar{display:flex;align-items:center;gap:8px;padding:10px 20px;background:var(--bg2);border-bottom:1px solid var(--bdr);flex-wrap:wrap}
+.srch{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--bdr);border-radius:6px;padding:6px 11px;flex:1;max-width:280px}
+.srch input{background:none;border:none;color:var(--txt);font-size:12px;font-family:inherit;outline:none;width:100%}
+.srch input::placeholder{color:var(--mut)}
+.fb{padding:5px 11px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--bdr);background:transparent;color:var(--mut2);transition:all .15s;font-family:inherit;white-space:nowrap}
+.fb:hover{color:var(--txt);border-color:var(--mut2)}
+.fb.on{background:var(--gold);color:var(--bg);border-color:var(--gold)}
+.cnt{margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut2)}
+
+.tw{overflow-x:auto;max-height:calc(100vh - 280px);overflow-y:auto}
+.tw::-webkit-scrollbar{width:5px;height:5px}
+.tw::-webkit-scrollbar-thumb{background:var(--bdr);border-radius:4px}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--bg2);color:var(--mut);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.6px;padding:10px 14px;text-align:left;border-bottom:1px solid var(--bdr);white-space:nowrap;position:sticky;top:0;z-index:2}
+tbody tr{border-bottom:1px solid var(--bdr);transition:background .1s}
+tbody tr:hover{background:var(--bg3)}
+tbody td{padding:9px 14px;vertical-align:middle}
+
+.row-danger  td:first-child{border-left:3px solid var(--red)}
+.row-orange  td:first-child{border-left:3px solid var(--ora)}
+.row-warning td:first-child{border-left:3px solid var(--mut)}
+.row-info    td:first-child{border-left:3px solid var(--blu)}
+.row-ok      td:first-child{border-left:3px solid var(--grn)}
+
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:3px;font-size:10px;font-weight:600;white-space:nowrap}
+.bdg-danger {background:var(--red-bg);color:var(--red);border:1px solid var(--red-brd)}
+.bdg-orange {background:var(--ora-bg);color:var(--ora);border:1px solid var(--ora-brd)}
+.bdg-warning{background:var(--gry-bg);color:var(--mut2);border:1px solid var(--gry-brd)}
+.bdg-info   {background:var(--blu-bg);color:var(--blu);border:1px solid var(--blu-brd)}
+.bdg-ok     {background:var(--grn-bg);color:var(--grn);border:1px solid var(--grn-brd)}
+
+.gp{display:inline-block;padding:2px 7px;border-radius:3px;font-family:'IBM Plex Mono',monospace;font-size:11px;background:var(--bg3);border:1px solid var(--bdr)}
+.gp.empty{color:var(--mut);border-style:dashed}
+.gp.non{color:var(--blu);border-color:var(--blu-brd)}
+.lvl{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--mut2)}
+.lvl b{color:var(--txt)}
+.noid{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mut2)}
+.nama{font-weight:500}
+.unit{font-size:10.5px;color:var(--mut2)}
+.area{font-size:10px;color:var(--mut);margin-top:1px}
+.ket{font-size:11px;color:var(--mut2);max-width:240px;line-height:1.4}
+.gapok{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--mut2)}
+.empty-st{text-align:center;padding:40px;color:var(--mut2)}
+
+.leg{padding:12px 20px;background:var(--bg2);border-top:1px solid var(--bdr);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.leg-t{font-size:9.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.8px}
+.li{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--mut2)}
+.ld{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+.ftr{text-align:center;padding:10px;font-size:10px;color:var(--mut);border-top:1px solid var(--bdr)}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="co"><span class="co-tag">HRIS</span><span class="co-nm">CV. Faiz Putra Jaya &mdash; Surakarta</span></div>
+  <div class="h1">Screening <em>Kesesuaian Grade</em> &amp; Jabatan</div>
+  <div class="h2">128 karyawan dianalisis &mdash; Head Office, B2B, dan Home Service</div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div class="bar">
+  <div class="srch"><span style="color:var(--mut)">&#9906;</span><input id="q" placeholder="Cari nama, ID, atau jabatan..." oninput="render()"></div>
+  <button class="fb on" data-f="all"     onclick="setF('all')">Semua (128)</button>
+  <button class="fb"    data-f="danger"  onclick="setF('danger')">&#9888; Undergraded</button>
+  <button class="fb"    data-f="orange"  onclick="setF('orange')">&#9651; Overgraded</button>
+  <button class="fb"    data-f="warning" onclick="setF('warning')">&#9675; Grade Kosong</button>
+  <button class="fb"    data-f="info"    onclick="setF('info')">&#9432; NON / Review</button>
+  <button class="fb"    data-f="ok"      onclick="setF('ok')">&#10003; Sesuai</button>
+  <span class="cnt" id="cnt"></span>
+</div>
+
+<div class="tw">
+<table>
+<thead><tr>
+  <th>ID</th><th>Nama</th><th>Jabatan</th><th>Unit / Area</th>
+  <th>Grade</th><th>Level Grade</th><th>Level Jabatan</th><th>Gaji Pokok</th><th>Status</th><th>Keterangan</th>
+</tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<div class="leg">
+  <span class="leg-t">Keterangan:</span>
+  <span class="li"><span class="ld" style="background:var(--red)"></span>Undergraded &mdash; jabatan lebih tinggi dari grade, digaji di bawah standar posisi</span>
+  <span class="li"><span class="ld" style="background:var(--ora)"></span>Overgraded &mdash; grade lebih tinggi dari jabatan, biaya gaji melebihi standar</span>
+  <span class="li"><span class="ld" style="background:var(--mut)"></span>Grade Kosong &mdash; belum di-assign, gaji tidak terstruktur</span>
+  <span class="li"><span class="ld" style="background:var(--blu)"></span>NON Grade / perlu review manual</span>
+  <span class="li"><span class="ld" style="background:var(--grn)"></span>Sesuai &mdash; grade proporsional dengan jabatan</span>
+</div>
+<div class="ftr">CV. Faiz Putra Jaya &bull; Analisis berdasarkan CSV Database Karyawan &amp; Tabel Level Grade Gaji FPJ Solo &bull; 128 karyawan</div>
+
+<script>
+var D=[{"no":"HOFPJ001","nama":"RIDHO WINARSO","jabatan":"DIRECTOR","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":6,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ002","nama":"","jabatan":"OPERATIONAL MANAGER","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":5,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ003","nama":"","jabatan":"FINANCE MANAGER","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":5,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ004","nama":"","jabatan":"MARKETING MANAGER","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":5,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ005","nama":"ALIEFVAN MAHENDRA","jabatan":"HR MANAGER","unit":"HEAD OFFICE","area":"","grade":"NON","gl":null,"jl":5,"gapok":"","sev":"info","status":"NON GRADE","ket":"Grade manual — perlu verifikasi kesesuaian jabatan"},{"no":"HOFPJ006","nama":"ENDARTI","jabatan":"ACC/FI STAFF","unit":"HEAD OFFICE","area":"","grade":"2D","gl":2,"jl":2,"gapok":"Rp2.280.062","sev":"ok","status":"SESUAI","ket":"Grade 2D sesuai dengan jabatan ACC/FI STAFF"},{"no":"HOFPJ007","nama":"ANDI SUYANTO","jabatan":"MARKETING STAFF (DIGITAL)","unit":"HEAD OFFICE","area":"","grade":"2E","gl":2,"jl":2,"gapok":"Rp2.228.799","sev":"ok","status":"SESUAI","ket":"Grade 2E sesuai dengan jabatan MARKETING STAFF (DIGITAL)"},{"no":"HOFPJ008","nama":"","jabatan":"HR STAFF","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ009","nama":"","jabatan":"","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":null,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ010","nama":"","jabatan":"","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":null,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ011","nama":"","jabatan":"","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":null,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HOFPJ012","nama":"","jabatan":"","unit":"HEAD OFFICE","area":"","grade":"","gl":null,"jl":null,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ001","nama":"HANIF","jabatan":"AREA MANAGER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"NON","gl":null,"jl":4,"gapok":"","sev":"info","status":"NON GRADE","ket":"Grade manual — perlu verifikasi kesesuaian jabatan"},{"no":"BBFPJ002","nama":"EKO PUTRO UTOMO","jabatan":"SPV","unit":"BUSSINESS TO BUSSINES","area":"","grade":"3D","gl":3,"jl":3,"gapok":"Rp2.707.887","sev":"ok","status":"SESUAI","ket":"Grade 3D sesuai dengan jabatan SPV"},{"no":"BBFPJ003","nama":"INNA MAYA SARI, S.Pd","jabatan":"ADMIN & DISPATCH","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2F","gl":2,"jl":2,"gapok":"Rp2.178.689","sev":"ok","status":"SESUAI","ket":"Grade 2F sesuai dengan jabatan ADMIN & DISPATCH"},{"no":"BBFPJ004","nama":"","jabatan":"ADMIN & DISPATCH","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ005","nama":"ICHSAN BACHTIAR","jabatan":"LOGISTIK","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2F","gl":2,"jl":2,"gapok":"Rp2.178.689","sev":"ok","status":"SESUAI","ket":"Grade 2F sesuai dengan jabatan LOGISTIK"},{"no":"BBFPJ006","nama":"KATON MUHAMMAD RIZKI PRATAMA","jabatan":"LOGISTIK","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2D","gl":2,"jl":2,"gapok":"Rp2.280.062","sev":"ok","status":"SESUAI","ket":"Grade 2D sesuai dengan jabatan LOGISTIK"},{"no":"BBFPJ007","nama":"FAJAR","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2E","gl":2,"jl":2,"gapok":"Rp2.228.799","sev":"ok","status":"SESUAI","ket":"Grade 2E sesuai dengan jabatan TEKNISI"},{"no":"BBFPJ008","nama":"DIYAN RUSDIYANTO","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"3E","gl":3,"jl":2,"gapok":"Rp2.647.006","sev":"orange","status":"OVERGRADED","ket":"Grade 3E (Level 3) 1 level di atas TEKNISI (Level 2)"},{"no":"BBFPJ009","nama":"NANANG EFENDI","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2A","gl":2,"jl":2,"gapok":"Rp2.441.032","sev":"ok","status":"SESUAI","ket":"Grade 2A sesuai dengan jabatan TEKNISI"},{"no":"BBFPJ010","nama":"RIDHO NUGROHO","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"3B","gl":3,"jl":2,"gapok":"Rp2.833.883","sev":"orange","status":"OVERGRADED","ket":"Grade 3B (Level 3) 1 level di atas TEKNISI (Level 2)"},{"no":"BBFPJ011","nama":"KOKO RIKO","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2A","gl":2,"jl":2,"gapok":"Rp2.441.032","sev":"ok","status":"SESUAI","ket":"Grade 2A sesuai dengan jabatan TEKNISI"},{"no":"BBFPJ012","nama":"EKO MINDARTO","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"NON","gl":null,"jl":2,"gapok":"","sev":"info","status":"NON GRADE","ket":"Grade manual — perlu verifikasi kesesuaian jabatan"},{"no":"BBFPJ013","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ014","nama":"MUKHAMMAD LUTFI","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"3F","gl":3,"jl":2,"gapok":"Rp2.587.494","sev":"orange","status":"OVERGRADED","ket":"Grade 3F (Level 3) 1 level di atas TEKNISI (Level 2)"},{"no":"BBFPJ015","nama":"SIMUN","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"3D","gl":3,"jl":2,"gapok":"Rp2.707.887","sev":"orange","status":"OVERGRADED","ket":"Grade 3D (Level 3) 1 level di atas TEKNISI (Level 2)"},{"no":"BBFPJ016","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ017","nama":"PAKIH APDUL AZIS","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1F","gl":1,"jl":1,"gapok":"Rp1.766.604","sev":"ok","status":"SESUAI","ket":"Grade 1F sesuai dengan jabatan HELPER"},{"no":"BBFPJ018","nama":"FEBRY RIYANTO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1D","gl":1,"jl":1,"gapok":"Rp1.877.568","sev":"ok","status":"SESUAI","ket":"Grade 1D sesuai dengan jabatan HELPER"},{"no":"BBFPJ019","nama":"AJI SETIAWAN","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2D","gl":2,"jl":1,"gapok":"Rp2.280.062","sev":"orange","status":"OVERGRADED","ket":"Grade 2D (Level 2) 1 level di atas HELPER (Level 1)"},{"no":"BBFPJ020","nama":"JAYVAN","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1A","gl":1,"jl":1,"gapok":"Rp2.055.367","sev":"ok","status":"SESUAI","ket":"Grade 1A sesuai dengan jabatan HELPER"},{"no":"BBFPJ021","nama":"WAHYU PURWOKO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1F","gl":1,"jl":1,"gapok":"Rp1.766.604","sev":"ok","status":"SESUAI","ket":"Grade 1F sesuai dengan jabatan HELPER"},{"no":"BBFPJ022","nama":"ROHMAN SANTOSO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1C","gl":1,"jl":1,"gapok":"Rp1.935.637","sev":"ok","status":"SESUAI","ket":"Grade 1C sesuai dengan jabatan HELPER"},{"no":"BBFPJ023","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ024","nama":"NOFA SUJATMIKO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2C","gl":2,"jl":1,"gapok":"Rp2.332.503","sev":"orange","status":"OVERGRADED","ket":"Grade 2C (Level 2) 1 level di atas HELPER (Level 1)"},{"no":"BBFPJ025","nama":"WISNU AJI SURYONO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1D","gl":1,"jl":1,"gapok":"Rp1.877.568","sev":"ok","status":"SESUAI","ket":"Grade 1D sesuai dengan jabatan HELPER"},{"no":"BBFPJ026","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ027","nama":"KRESNA ADI PURNOMO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1F","gl":1,"jl":1,"gapok":"Rp1.766.604","sev":"ok","status":"SESUAI","ket":"Grade 1F sesuai dengan jabatan HELPER"},{"no":"BBFPJ028","nama":"ANWAR HANDOKO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"2E","gl":2,"jl":1,"gapok":"Rp2.228.799","sev":"orange","status":"OVERGRADED","ket":"Grade 2E (Level 2) 1 level di atas HELPER (Level 1)"},{"no":"BBFPJ029","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ030","nama":"","jabatan":"AREA MANAGER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":4,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ031","nama":"RONI EFFANDY","jabatan":"LEADER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"NON","gl":null,"jl":3,"gapok":"","sev":"info","status":"NON GRADE","ket":"Grade manual — perlu verifikasi kesesuaian jabatan"},{"no":"BBFPJ032","nama":"HERLINA EFFENDI","jabatan":"ADMIN & DISPATCH","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1C","gl":1,"jl":2,"gapok":"Rp1.935.637","sev":"danger","status":"UNDERGRADED","ket":"ADMIN & DISPATCH seharusnya Level 2, tapi dapat Grade 1C (Level 1)"},{"no":"BBFPJ033","nama":"","jabatan":"ADMIN & DISPATCH","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ034","nama":"","jabatan":"LOGISTIK","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ035","nama":"","jabatan":"LOGISTIK","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ036","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ037","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ038","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ039","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ040","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ041","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ042","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ043","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ044","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ045","nama":"","jabatan":"TEKNISI","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ046","nama":"DANNY SETIAWAN","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"1F","gl":1,"jl":1,"gapok":"Rp1.766.604","sev":"ok","status":"SESUAI","ket":"Grade 1F sesuai dengan jabatan HELPER"},{"no":"BBFPJ047","nama":"SAMSU HADI ADIMASAYU","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"BBFPJ048","nama":"KORBI ARI SULIS YANTO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"BBFPJ049","nama":"MITRANTA TONDANG","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"BBFPJ050","nama":"SUDIANTORO","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"BBFPJ051","nama":"REVANGGA","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"BBFPJ052","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ053","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ054","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ055","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ056","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ057","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"BBFPJ058","nama":"","jabatan":"HELPER","unit":"BUSSINESS TO BUSSINES","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ001","nama":"","jabatan":"AREA MANAGER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":4,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ002","nama":"","jabatan":"SPV","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":3,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ003","nama":"","jabatan":"ADMIN & DISPATCH","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ004","nama":"","jabatan":"ADMIN & DISPATCH","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ005","nama":"","jabatan":"LOGISTIK","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ006","nama":"","jabatan":"LOGISTIK","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ007","nama":"MUSLIH PURWONO","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"2C","gl":2,"jl":2,"gapok":"Rp2.332.503","sev":"ok","status":"SESUAI","ket":"Grade 2C sesuai dengan jabatan TEKNISI"},{"no":"HSFPJ008","nama":"MUHAMMAD DENI SETIAWAN","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"1C","gl":1,"jl":2,"gapok":"Rp1.935.637","sev":"danger","status":"UNDERGRADED","ket":"TEKNISI seharusnya Level 2, tapi dapat Grade 1C (Level 1)"},{"no":"HSFPJ009","nama":"ANDY SETIAWAN","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"1D","gl":1,"jl":2,"gapok":"Rp1.877.568","sev":"danger","status":"UNDERGRADED","ket":"TEKNISI seharusnya Level 2, tapi dapat Grade 1D (Level 1)"},{"no":"HSFPJ010","nama":"YUDIAS PUWRO HADI SAPUTRO","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ011","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ012","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ013","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ014","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ015","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ016","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ017","nama":"RIZQI AKBAR RAHMATULLAH","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"1F","gl":1,"jl":1,"gapok":"Rp1.766.604","sev":"ok","status":"SESUAI","ket":"Grade 1F sesuai dengan jabatan HELPER"},{"no":"HSFPJ018","nama":"DELLION ADEJIEK PRAKOSO","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"HSFPJ019","nama":"MUHAMMAD MIFTAHUL SAMHARI","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"HSFPJ020","nama":"KENYCO MARCHIANO PUTRO","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"0","gl":0,"jl":1,"gapok":"Rp1.596.402","sev":"danger","status":"UNDERGRADED","ket":"HELPER seharusnya Level 1, tapi dapat Grade 0 (Level 0)"},{"no":"HSFPJ021","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ022","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ023","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ024","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ025","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ026","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ027","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ028","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ029","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ030","nama":"","jabatan":"AREA MANAGER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":4,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ031","nama":"","jabatan":"SPV","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":3,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ032","nama":"","jabatan":"ADMIN & DISPATCH","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ033","nama":"","jabatan":"ADMIN & DISPATCH","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ034","nama":"","jabatan":"LOGISTIK","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ035","nama":"","jabatan":"LOGISTIK","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ036","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ037","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ038","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ039","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ040","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ041","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ042","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ043","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ044","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ045","nama":"","jabatan":"TEKNISI","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":2,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ046","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ047","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ048","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ049","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ050","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ051","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ052","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ053","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ054","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ055","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ056","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ057","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"},{"no":"HSFPJ058","nama":"","jabatan":"HELPER","unit":"HOME SERVICE","area":"","grade":"","gl":null,"jl":1,"gapok":"","sev":"warning","status":"GRADE KOSONG","ket":"Belum di-assign grade"}];
+var UNIT={'BUSSINESS TO BUSSINES':'B2B','HEAD OFFICE':'Head Office','HOME SERVICE':'Home Service'};
+var SLABEL={danger:'&#9888; Undergraded',orange:'&#9651; Overgraded',warning:'&#9675; Grade Kosong',info:'&#9432; NON/Review',ok:'&#10003; Sesuai'};
+var SORD={danger:0,orange:1,warning:2,info:3,ok:4};
+var LN={6:'Direktur',5:'Manager',4:'Area Mgr',3:'SPV/Leader',2:'Staff/Teknisi',1:'Helper',0:'Training'};
+var flt='all';
+
+function lvl(n){
+  if(n===null||n===undefined)return '<span style="color:var(--mut)">—</span>';
+  return '<span class="lvl">Lvl <b>'+n+'</b> &mdash; '+(LN[n]||'')+'</span>';
+}
+function gp(g){
+  if(!g)return '<span class="gp empty">—</span>';
+  if(g==='NON')return '<span class="gp non">NON</span>';
+  return '<span class="gp">'+g+'</span>';
+}
+function counts(){
+  var c={all:D.length,danger:0,orange:0,warning:0,info:0,ok:0};
+  D.forEach(function(d){c[d.sev]=(c[d.sev]||0)+1});
+  return c;
+}
+function buildStats(){
+  var c=counts();
+  var cfg=[
+    {f:'danger', n:c.danger,  l:'Undergraded', d:'Jabatan > Grade'},
+    {f:'orange', n:c.orange,  l:'Overgraded',  d:'Grade > Jabatan'},
+    {f:'warning',n:c.warning, l:'Grade Kosong', d:'Belum di-assign'},
+    {f:'info',   n:c.info,    l:'NON / Review', d:'Perlu cek manual'},
+    {f:'ok',     n:c.ok,      l:'Sesuai',       d:'Proporsional'},
+  ];
+  document.getElementById('stats').innerHTML=cfg.map(function(x){
+    return '<div class="st'+(flt===x.f?' on':'')+'" data-f="'+x.f+'" onclick="setF(\''+x.f+'\')">'
+      +'<div class="sn">'+x.n+'</div><div class="sl">'+x.l+'</div><div class="sd">'+x.d+'</div></div>';
+  }).join('');
+}
+function render(){
+  var q=document.getElementById('q').value.toLowerCase();
+  var rows=D.filter(function(d){
+    if(flt!=='all'&&d.sev!==flt)return false;
+    if(q&&!(d.no+d.nama+d.jabatan+d.unit+d.area).toLowerCase().includes(q))return false;
+    return true;
+  }).sort(function(a,b){return(SORD[a.sev]||9)-(SORD[b.sev]||9)});
+  document.getElementById('cnt').textContent=rows.length+' karyawan';
+  if(!rows.length){
+    document.getElementById('tbody').innerHTML='<tr><td colspan="10"><div class="empty-st">Tidak ada data</div></td></tr>';
+    return;
+  }
+  document.getElementById('tbody').innerHTML=rows.map(function(d){
+    var diff=(d.gl!==null&&d.jl!==null)?d.gl-d.jl:null;
+    var arr='';
+    if(diff!==null&&diff!==0){
+      arr=' <span style="color:'+(diff<0?'var(--red)':'var(--ora)')+'">'+
+        (diff<0?'&#9660;':'&#9650;')+(Math.abs(diff)>1?' x'+Math.abs(diff):'')+'</span>';
+    }
+    return '<tr class="row-'+d.sev+'">'
+      +'<td class="noid">'+d.no+'</td>'
+      +'<td class="nama">'+(d.nama||'<span style="color:var(--mut)">—</span>')+'</td>'
+      +'<td>'+(d.jabatan||'<span style="color:var(--mut)">—</span>')+'</td>'
+      +'<td><div class="unit">'+(UNIT[d.unit]||d.unit)+'</div>'+(d.area?'<div class="area">'+d.area+'</div>':'')+'</td>'
+      +'<td>'+gp(d.grade)+arr+'</td>'
+      +'<td>'+lvl(d.gl)+'</td>'
+      +'<td>'+lvl(d.jl)+'</td>'
+      +'<td class="gapok">'+(d.gapok||'—')+'</td>'
+      +'<td><span class="bdg bdg-'+d.sev+'">'+SLABEL[d.sev]+'</span></td>'
+      +'<td class="ket">'+d.ket+'</td>'
+      +'</tr>';
+  }).join('');
+}
+function setF(f){
+  flt=f;
+  document.querySelectorAll('.fb').forEach(function(b){b.classList.toggle('on',b.dataset.f===f)});
+  buildStats();render();
+}
+buildStats();render();
+</script>
+</body>
+</html>
